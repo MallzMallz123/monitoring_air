@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monitoring Tangki</title>
+    <link rel="stylesheet" href="/akmal.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Monitoring Tangki Air</h1>
+
+        <div class="card">
+            <h2>Volume</h2>
+            <p id="volume">--</p>
+        </div>
+
+        <div class="card">
+            <h2>Ketinggian</h2>
+            <p id="height">--</p>
+        </div>
+    </div>
+
+<script>
+function updateData() {
+    fetch('/data')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("volume").innerText = data.volume;
+            document.getElementById("height").innerText = data.height + " cm";
+        })
+        .catch(err => console.log(err));
+}
+
+// update tiap 2 detik
+setInterval(updateData, 2000);
+
+// load pertama
+updateData();
+</script>
+
+</body>
+</html>
